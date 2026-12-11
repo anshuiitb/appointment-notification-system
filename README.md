@@ -1,5 +1,10 @@
 # Clinic Queue: Appointment Registration & Notification System
 
+**Live demo:** https://appointment-notification-system.onrender.com
+([doctor page](https://appointment-notification-system.onrender.com/doctor/) ·
+[display](https://appointment-notification-system.onrender.com/display/), best opened side by side).
+It's hosted on Render's free plan, so the first visit after a quiet period can take up to a minute to wake the server, and the demo's appointments are cleared whenever it sleeps or redeploys.
+
 A small clinic queue built with **KeshavSoft libraries**:
 
 - At the **doctor desk**, staff register patients. Each patient gets an appointment number and is saved to a JSON file. The doctor calls patients and updates their status.
@@ -56,6 +61,8 @@ To try it on other devices on the same network, open `http://<this-computer's-IP
 | `npm run dev` | Start and restart automatically when a server file changes |
 | `npm test` | Run the automated tests (15 tests) |
 | `npm run generate` | Regenerate the CRUD API from `builder/input` (**this also empties the data file**) |
+
+**Deploying:** `render.yaml` describes the live demo (a free Render web service: `npm install`, then `npm start`; Render supplies `PORT`).
 
 ---
 
