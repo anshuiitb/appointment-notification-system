@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor desk · Appointments</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+  <!-- Bare module names → KeshavSoft packages (served from node_modules by the server) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "@keshavsoft/json-to-tag": "/vendor/json-to-tag/src/index.js",
+        "json-traversal": "/vendor/json-traversal/src/index.js",
+        "dom-primitive-bindings": "/vendor/dom-primitive-bindings/src/index.js",
+        "ws-primitive-bindings": "/vendor/ws-primitive-bindings/min.js"
+      }
+    }
+  </script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body class="doctor">
+  <div id="doctor-app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✚</span> Clinic Queue · Doctor desk</div>
+      <div class="spacer"></div>
+      <span class="pill" id="connection" data-state="connecting" role="status">Connecting…</span>
+      <a class="btn btn-outline btn-sm" href="/display/" target="_blank" rel="noopener">Open display ↗</a>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="now-title">
+        <h2 id="now-title">Now with the doctor</h2>
+        <div id="now-serving" class="now-serving"><span class="muted">Loading…</span></div>
+      </section>
+
+      <div class="layout">
+        <section class="card" aria-labelledby="register-title">
+          <h2 id="register-title">Register patient</h2>
+          <form id="register-form" novalidate>
+            <div class="form-row">
+              <label for="patientName">Patient name</label>
+              <input id="patientName" name="patientName" autocomplete="off" maxlength="60" required placeholder="e.g. Ravi Kumar">
+            </div>
+            <div class="form-row">
+              <label for="mobileNumber">Mobile number</label>
+              <input id="mobileNumber" name="mobileNumber" inputmode="numeric" autocomplete="off" maxlength="12" required placeholder="10-digit mobile">
+              <span class="hint">10 digits, starting with 6–9</span>
+            </div>
+            <button class="btn" type="submit">Register &amp; generate number</button>
+            <div id="form-message" class="alert" role="alert"></div>
+          </form>
+
+          <div class="stats" id="stats" aria-label="Appointment counts"></div>
+        </section>
+
+        <section class="card" aria-labelledby="list-title">
+          <div class="list-head">
+            <h2 id="list-title">Appointments</h2>
+            <button class="btn btn-call btn-sm" type="button" data-action="call-next">Call next ▶</button>
+            <div class="filters" role="group" aria-label="Filter by status">
+              <button type="button" data-action="filter" data-filter="All" aria-pressed="true">All</button>
+              <button type="button" data-action="filter" data-filter="Waiting" aria-pressed="false">Waiting</button>
+              <button type="button" data-action="filter" data-filter="Called" aria-pressed="false">Called</button>
+              <button type="button" data-action="filter" data-filter="Completed" aria-pressed="false">Completed</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">No.</th>
+                  <th scope="col">Patient</th>
+                  <th scope="col" class="col-mobile">Mobile</th>
+                  <th scope="col" class="col-time">Registered</th>
+                  <th scope="col" class="col-status">Status</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="appointment-rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

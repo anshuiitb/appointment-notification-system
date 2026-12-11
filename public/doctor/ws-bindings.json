@@ -1,0 +1,4 @@
+[
+  { "event": "message", "type": "state", "action": "onState" },
+  { "event": "message", "type": "error", "action": "onServerError" }
+]

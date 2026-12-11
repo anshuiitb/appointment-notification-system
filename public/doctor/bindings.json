@@ -1,0 +1,5 @@
+[
+  { "event": "click", "action": "onClick" },
+  { "event": "submit", "action": "onSubmit" },
+  { "event": "input", "action": "onInput" }
+]
