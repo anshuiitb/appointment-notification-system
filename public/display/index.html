@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Display · Now calling</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "@keshavsoft/json-to-tag": "/vendor/json-to-tag/src/index.js",
+        "json-traversal": "/vendor/json-traversal/src/index.js",
+        "dom-primitive-bindings": "/vendor/dom-primitive-bindings/src/index.js",
+        "ws-primitive-bindings": "/vendor/ws-primitive-bindings/min.js"
+      }
+    }
+  </script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body class="display">
+  <div id="display-app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✚</span> Clinic Queue</div>
+      <div class="spacer"></div>
+      <span class="clock" id="clock"></span>
+      <span class="pill" id="connection" data-state="connecting" role="status">Connecting…</span>
+      <button class="btn btn-sm sound-btn" id="sound-btn" type="button" data-action="toggle-sound" aria-pressed="false">🔔 Enable sound</button>
+    </header>
+
+    <main class="stage">
+      <section id="now" class="now idle" aria-live="assertive" aria-atomic="true">
+        <div class="label">Please wait</div>
+        <div class="token">Loading…</div>
+      </section>
+
+      <aside class="side" aria-labelledby="next-title">
+        <h2 id="next-title">Up next</h2>
+        <ol class="next-list" id="up-next"></ol>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>
