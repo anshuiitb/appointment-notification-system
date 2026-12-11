@@ -1,0 +1,25 @@
+{
+  "name": "appointment-notification-system",
+  "version": "1.0.0",
+  "description": "Appointment registration and live display/notification system built with KeshavSoft libraries",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node builder/build.js",
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=20.6.0"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@keshavsoft/json-to-tag": "1.13.1",
+    "dom-primitive-bindings": "1.9.1",
+    "hono": "^4.13.24",
+    "json-api-builder-orchestrator": "github:keshavsoft/json-api-builder-orchestrator#ab79f248cf6412316516f8963faf5117e1b6be3a",
+    "ws": "^8.23.2"
+  }
+}
