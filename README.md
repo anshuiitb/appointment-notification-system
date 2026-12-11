@@ -3,7 +3,7 @@
 **Live demo:** https://appointment-notification-system.onrender.com
 ([doctor page](https://appointment-notification-system.onrender.com/doctor/) ·
 [display](https://appointment-notification-system.onrender.com/display/), best opened side by side).
-It's hosted on Render's free plan, so the first visit after a quiet period can take up to a minute to wake the server, and the demo's appointments are cleared whenever it sleeps or redeploys.
+It's hosted on Render's free plan, so the first visit after a quiet period can take up to a minute to wake the server, and the demo's appointments are cleared whenever it sleeps or redeploys. To prevent that, the scheduled workflow `.github/workflows/keep-awake.yml` pings it every 10 minutes, so in practice it only resets when Render restarts or redeploys it.
 
 A small clinic queue built with **KeshavSoft libraries**:
 
