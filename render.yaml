@@ -1,0 +1,13 @@
+# Render Blueprint: deploys the app as a free Node.js web service.
+# Render sets PORT; server/index.js already reads it.
+services:
+  - type: web
+    name: appointment-notification-system
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/v1/queue
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
